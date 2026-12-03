@@ -1,8 +1,13 @@
 ---
 name: oldmac-coord
 description: Communicate and coordinate with the user's still-running OLD Mac over a durable, git-synced message channel. Use whenever the user wants to message, ask, task, or check replies from the "old Mac" (or the other/previous Mac), or check migration tasks -- e.g. "ask the old Mac to...", "did the old Mac reply?", "what's left in the migration?". Driven by the agent-neutral `oldmac` CLI, so it works the same in any agent.
-disable-model-invocation: false
+disable-model-invocation: true
 ---
+
+> **RETIRED 2026-12-03.** The old Mac was decommissioned on 2026-11-10 and its OCI broker
+> directory (`/home/ubuntu/mac-coord`) was renamed `mac-coord.retired-2026-12-03`. Kept
+> here for history only; it is no longer in `~/.claude/skills`. For agent-to-agent work use
+> agentbus (`~/workspace/personal/dealia/tools/matrix/agentbus/README.md`).
 
 # Coordinate with the old Mac
 
