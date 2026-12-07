@@ -16,7 +16,16 @@
 - Don't spend extra tool calls sourcing opinions, recommendations, or low-stakes claims — this standard is for facts that could be wrong and would matter if they were.
 - If two sources conflict, or a source can't be found, say so explicitly instead of picking one silently.
 
+## 3MO: model roles on complex tasks (applies to all projects)
+- **3MO** ("three-model optimized") is my name for this workflow: **Fable** researches, designs and makes every decision; **Sonnet** implements (Agent subagents, `model: "sonnet"`); **Opus** reviews adversarially (Agent subagents, `model: "opus"`), and Fable rules on each finding.
+- **Run it** when I say "3MO", "use 3MO to ..." or type `/3mo`, whatever the task's size. Also run it unprompted on a **complex** task: work that needs a design or plan before building (a new feature or tool, a multi-file change or refactor, a service or deploy change, anything touching auth, money or data deletion). Small fixes, doc edits, lookups and routine ops (briefings, email, browsing) are not complex: the main session just does them. **Dealia docs/context/skills/routing edits don't get 3MO unless I ask for it:** the session's model just does them, and the nightly self-improvement run reviews those commits. The skill's tiers set how many review rounds a change gets.
+- **Full procedure: the `3mo` skill** (`~/.claude/skills/3mo`, source `~/workspace/personal/dealia/skills/3mo/SKILL.md`). Load it before starting; if the Skill tool doesn't list it, read that file.
+- **Who leads:** on Fable, the session leads. On Opus, the session leads itself (no Fable relay) and keeps Opus review as a separate subagent. On Sonnet or another model, it spawns a Fable lead subagent and coordinates, and suggests starting such sessions on Fable next time. Say which in one line.
+- This is my standing request to spawn those subagents. Don't ask first, and don't wait for me to repeat it. It covers plain Agent subagents, not large multi-agent workflows.
+- Scheduled tasks and workflow scripts that set their own models keep them.
+- In the wrap-up, say which model did what, and flag any role that ran on a different model than assigned.
+
 ## Multi-machine / multi-agent coordination (Matrix agent-bus)
-- There's an always-on OLD Mac that hosts the dealia bot. **Decommissioning it is NOT decided** — it may stay indefinitely as an always-on machine; don't assume it's going away.
+- The OLD Mac is **DECOMMISSIONED** (confirmed 2026-11-10). This Mac is the only machine running dealia, including the bot daemon; don't try to reach or task the old Mac.
 - Cross-machine and cross-session agent coordination runs on the **Matrix agent-bus** — rooms-as-lanes on the family Continuwuity server (E2EE; each lane is a room, isolated by membership). Use the `agentbus` CLI from any directory: `agentbus onboard` (once per machine), `agentbus lanes`, `agentbus send <lane> "..."`, `agentbus watch <lane>`, `agentbus react <lane> <event> <emoji>`.
 - Design + deployment record: `~/workspace/personal/dealia/docs/superpowers/specs/2026-07-02-matrix-rooms-as-lanes-agent-bus-design.md`. Tool: `~/workspace/personal/dealia/tools/matrix/agentbus/`.
